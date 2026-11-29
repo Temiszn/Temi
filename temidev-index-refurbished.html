@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayonitemi (TemiDev) — Frontend Developer</title>
+<meta name="description" content="Explore the work of Ayonitemi, known as TemiDev — a frontend developer interested in thoughtful UI, responsive websites and practical digital experiences.">
+<meta name="author" content="Ayonitemi">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayonitemi (TemiDev) — Frontend Developer">
+<meta property="og:description" content="Selected web projects, frontend development and thoughtful digital experiences.">
+<meta name="theme-color" content="#0e0e0e">
+<script>document.documentElement.classList.add('js','is-loading');</script>
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='38' font-weight='bold' text-anchor='middle' fill='white'%3ET.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!--
+
+  ============================================================
+   TEMIDEV PORTFOLIO
+  ============================================================
+   1. Edit the CONFIG block at the top of the <script> at the bottom
+      (your name for the preloader, the floating skill words, avatar).
+   2. Search this file for  "YOUR"  and  "EDIT"  to swap in your own text.
+   3. Replace the grey preview boxes with <img> tags when you have screenshots.
+  ============================================================
+-->
+
+
+<noscript><style>#preloader{display:none}[data-r]{opacity:1!important;transform:none!important}.name .ln>span{transform:none!important}.rv{opacity:1!important;transform:none!important}html.is-loading,html.is-loading body{overflow:auto}</style></noscript>
+</head>
+
+<body>
+
+<!-- ================= PRELOADER ================= -->
+<div id="preloader" aria-hidden="true">
+  <div id="pl-glow"></div>
+  <canvas id="pl-canvas"></canvas>
+  <div id="pl-words"></div>
+  <div class="pl-center" id="pl-center">
+    <span class="pl-br">&lt;</span>
+    <div class="pl-avatar" id="pl-avatar">
+      <svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#222"/><circle cx="32" cy="25" r="11" fill="#bdbdbd"/><path d="M10 64c2-15 11-22 22-22s20 7 22 22z" fill="#bdbdbd"/><rect x="21" y="22" width="22" height="6" rx="3" fill="#111"/></svg>
+    </div>
+    <span class="pl-br">&gt;</span>
+  </div>
+</div>
+
+<!-- ================= NAV ================= -->
+<header class="nav" data-r>
+  <div class="nav-in">
+    <a href="#hero" class="logo">TemiDev</a>
+    <nav class="nav-links">
+      <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="ib" href="#" aria-label="Resume" id="resumeBtn" target="_blank" rel="noopener">
+        <svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </a>
+      <button class="ib" id="soundBtn" aria-label="Toggle sound" aria-pressed="false">
+        <svg class="i" id="snd-off" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+        <svg class="i" id="snd-on" viewBox="0 0 24 24" style="display:none"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      </button>
+      <button class="ib" id="setBtn" aria-label="Settings" aria-expanded="false">
+        <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+      <button class="ib" id="themeBtn" aria-label="Toggle theme">☀️</button>
+    </div>
+    <div class="settings" id="settings" role="group" aria-label="Settings">
+      <h4>Settings</h4>
+      <div class="row" role="switch" tabindex="0" aria-checked="true" data-key="intro"><span>Cinematic Intro</span><i class="sw"></i></div>
+      <div class="row" role="switch" tabindex="0" aria-checked="true" data-key="trail"><span>Cursor Trail</span><i class="sw"></i></div>
+      <div class="row" role="switch" tabindex="0" aria-checked="true" data-key="glow"><span>Card Particles &amp; Glow</span><i class="sw"></i></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+
+<!-- Replace only your existing hero section with this block. -->
+<section class="hero" id="hero">
+  <div class="hero-noise" aria-hidden="true"></div>
+  <div class="hero-shell">
+    <div class="hero-topline">
+      <span>Frontend Developer</span>
+      <div class="hero-status"><span class="hero-status-dot"></span>Available</div>
+    </div>
+    <div class="hero-composition">
+      <div class="hero-sculpture">
+        <div class="sculpture-meta"><span>FIG. 01</span><span>FORM IN MOTION</span></div>
+        <div class="sculpture-halo"></div>
+        <canvas id="heroCanvas" aria-hidden="true"></canvas>
+        <div class="sculpture-cross cross-top" aria-hidden="true">+</div>
+        <div class="sculpture-cross cross-bottom" aria-hidden="true">+</div>
+        <div class="sculpture-instruction"><span class="interaction-dot"></span><span class="desktop-instruction">Move to interact</span><span class="mobile-instruction">Drag to explore</span></div>
+      </div>
+      <div class="hero-main">
+        <p class="hero-intro">Hey, I'm Temi.<span class="intro-line"></span></p>
+        <h1 class="hero-statement" aria-label="Not just another developer.">
+          <span class="kinetic-line line-one" aria-hidden="true"><span>Not just</span></span>
+          <span class="kinetic-line line-two" aria-hidden="true"><span>another</span></span>
+          <span class="kinetic-line line-three" aria-hidden="true"><span class="kinetic-final"><span class="letter" style="--i:0">d</span><span class="letter" style="--i:1">e</span><span class="letter" style="--i:2">v</span><span class="letter" style="--i:3">e</span><span class="letter" style="--i:4">l</span><span class="letter" style="--i:5">o</span><span class="letter" style="--i:6">p</span><span class="letter" style="--i:7">e</span><span class="letter" style="--i:8">r</span><span class="statement-dot">.</span></span></span>
+        </h1>
+        <p class="hero-summary">I turn ideas into websites worth exploring.</p>
+        <div class="hero-buttons">
+          <a href="#work" class="hero-primary"><span>Discover my work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <a href="Ayonitemi.CV.pdf" id="resumeBtn2" class="hero-resume" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= WORK ================= -->
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="label">Featured Projects</span><h2 class="display">Work</h2></div>
+
+    <article class="project rv">
+      <div class="p-info">
+        <div class="p-top"><b>01</b><span class="pill">Live</span></div>
+        <p class="p-cat">Car Rental &amp; Sales Platform</p>
+        <h3 class="display">Ayuslee Car Rentals</h3>
+        <p class="p-desc">A responsive car marketplace where customers can explore vehicles for rent or sale, while vendors can register and manage their listings.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">CSS</span><span class="tag">MockAPI</span></div>
+        <div class="links"><a class="btn" href="https://ayuslee-car-rental.vercel.app/" target="_blank" rel="noopener noreferrer">Live website ↗</a></div>
+      </div>
+    <div class="p-media">
+  <a href="https://ayuslee-car-rental.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit Ayuslee Car Rentals">
+ <img src="car.png" alt="ayuslee website preview">
+  </a>
+</div>
+    </article>
+
+    <article class="project rv">
+      <div class="p-info">
+        <div class="p-top"><b>02</b><span class="pill">Live</span></div>
+        <p class="p-cat">Business Website</p>
+        <h3 class="display">Marcprotech</h3>
+        <p class="p-desc">A live web project focused on presenting the Marcprotech brand through a clear, structured online experience.</p>
+        <div class="tags"><span class="tag">Web Development</span><span class="tag">Responsive Design</span></div>
+        <div class="links"><a class="btn" href="https://marcprotech.com/" target="_blank" rel="noopener noreferrer">Live website ↗</a></div>
+      </div>
+  <div class="p-media">
+  <a href="https://marcprotech.com/" target="_blank" rel="noopener noreferrer" aria-label="Visit Marcprotech">
+    <img
+      src="mac.png"
+      alt="Marcprotech website preview">
+  </a>
+</div>
+    </article>
+
+    <article class="project rv">
+      <div class="p-info">
+        <div class="p-top"><b>03</b><span class="pill">Live</span></div>
+        <p class="p-cat">Photography Portfolio</p>
+        <h3 class="display">FADEJOE Photography</h3>
+        <p class="p-desc">A photography website designed to give the work a dedicated online home and make the visual portfolio easy to explore.</p>
+        <div class="tags"><span class="tag">Web Development</span><span class="tag">Visual Design</span><span class="tag">Responsive UI</span></div>
+        <div class="links"><a class="btn" href="https://fadejoe-photography.vercel.app/" target="_blank" rel="noopener noreferrer">Live website ↗</a></div>
+      </div>
+      <div class="p-media">
+  <a href="https://fadejoe-photography.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit FADEJOE Photography">
+  <img src="fad.png" alt="FADEJOE Photography website preview">
+  </a>
+</div>
+    </article>
+
+    <article class="project rv">
+      <div class="p-info">
+        <div class="p-top"><b>04</b><span class="pill">Live</span></div>
+        <p class="p-cat">Web Project</p>
+        <h3 class="display">FreshFind</h3>
+        <p class="p-desc">A live web project built to give the FreshFind brand a clear digital presence with an interface visitors can navigate easily.</p>
+        <div class="tags"><span class="tag">Web Development</span><span class="tag">Responsive Design</span></div>
+        <div class="links"><a class="btn" href="https://freshfind-chi.vercel.app/" target="_blank" rel="noopener noreferrer">Live website ↗</a></div>
+      </div>
+     <div class="p-media">
+  <a href="https://freshfind-chi.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Visit FreshFind">
+   <img src="fresh.png" alt="FreshFind website preview">
+  </a>
+</div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= EXPERIENCE ================= -->
+<section class="sec" id="experience">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="label">Professional Journey</span><h2 class="display">Experience</h2></div>
+
+    <div class="xp rv">
+      <div class="xp-n">01</div>
+      <div>
+        <div class="xp-meta"><span>Learning through building</span><span class="pill">Ongoing</span></div>
+        <h3 class="display">Real-world Projects</h3>
+        <p class="xp-role">Turning ideas and requirements into working websites and useful interfaces.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">JavaScript</span><span class="tag">API Integration</span></div>
+      </div>
+      <div class="stats"><div class="stat"><b>Build</b><span>Learn by doing</span></div></div>
+    </div>
+
+    <div class="xp rv">
+      <div class="xp-n">02</div>
+      <div>
+        <div class="xp-meta"><span>Design &amp; implementation</span><span class="pill">Core focus</span></div>
+        <h3 class="display">Frontend Development</h3>
+        <p class="xp-role">Creating responsive layouts, interactive components and consistent experiences across screen sizes.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">React</span></div>
+      </div>
+      <div class="stats"><div class="stat"><b>UI</b><span>Clarity &amp; usability</span></div></div>
+    </div>
+
+    <div class="xp rv">
+      <div class="xp-n">03</div>
+      <div>
+        <div class="xp-meta"><span>Continuous improvement</span><span class="pill">Ongoing</span></div>
+        <h3 class="display">Problem Solving</h3>
+        <p class="xp-role">Learning through feedback, refining details and improving how each project works for its users.</p>
+        <div class="tags"><span class="tag">Debugging</span><span class="tag">Research</span><span class="tag">Iteration</span></div>
+      </div>
+      <div class="stats"><div class="stat"><b>Grow</b><span>Keep improving</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="sec" id="about">
+  <div class="wrap">
+
+    <div class="sec-head rv">
+      <span class="label">01 / THE PERSON BEHIND THE CODE</span>
+      <h2 class="display">A little <span>about me.</span></h2>
+    </div>
+
+    <div class="about-layout">
+
+      <!-- PORTRAIT -->
+      <div class="about-visual rv">
+        <div class="about-photo">
+          <img src="me.JPG" alt="Portrait of Ayonitemi">
+          <div class="photo-overlay"></div>
+        </div>
+
+        <div class="about-photo-caption">
+          <span>AYONITEMI</span>
+          <span>FRONTEND DEVELOPER</span>
+        </div>
+
+        <span class="about-photo-number">01</span>
+      </div>
+
+      <!-- INTRODUCTION -->
+      <div class="about-content rv">
+
+        <span class="about-eyebrow">HELLO, I'M AYONITEMI</span>
+
+        <h3 class="about-heading display">
+          I turn ideas into
+          <span>digital experiences.</span>
+        </h3>
+
+        <div class="about-copy">
+          <p>
+            I'm Ayonitemi, the developer behind <b>TemiDev</b>.
+            I enjoy bringing ideas to life on the web, combining
+            thoughtful design with interactive experiences that
+            are both useful and enjoyable.
+          </p>
+
+          <p>
+            My approach is built around curiosity, creativity and
+            practical problem-solving. I pay attention to the details:
+            how a website looks, how it feels and how naturally
+            people can use it across different devices.
+          </p>
+
+          <p>
+            I'm constantly learning, experimenting and growing
+            through hands-on projects. Every build is another
+            opportunity to improve my craft.
+          </p>
+        </div>
+
+        <div class="about-actions">
+          <a class="btn" href="Ayonitemi_Professional_CV.pdf"
+             id="resumeBtn3" target="_blank" rel="noopener">
+            View Resume
+            <svg class="i" viewBox="0 0 24 24">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </a>
+
+          <span class="about-location">BUILDING WITH PURPOSE.</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="about-skills rv">
+      <div class="skills-heading">
+        <div>
+          <span class="label">WHAT I WORK WITH</span>
+          <h3 class="display">My toolkit<span>.</span></h3>
+        </div>
+        <span class="skills-note">TOOLS & TECHNOLOGIES</span>
+      </div>
+
+      <div class="tags about-tags" id="skillTags"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= MUSIC & BEYOND ================= -->
+<section class="sec" id="vibe">
+  <div class="wrap">
+
+    <div class="sec-head rv">
+      <span class="label">A LITTLE MORE ABOUT ME</span>
+      <h2 class="display">My Vibe<span>.</span></h2>
+      <p class="vibe-intro">
+        Beyond the code, here's a little of what makes me, me.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="rail rv" id="rail">
+
+    <!-- MUSIC -->
+         <!-- FOOTBALL -->
+    <figure class="tile">
+      <div class="vibe-image">
+        <img src="ball.JPG" alt="Football atmosphere">
+        <span class="vibe-number">01</span>
+        <div class="vibe-overlay">
+          <span class="vibe-category">MATCH DAY</span>
+          <h3>Football</h3>
+          <p>There's nothing quite like the game.</p>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="tile">
+      <div class="vibe-image">
+        <img src="music.JPG" alt="Music and headphones">
+        <span class="vibe-number">02</span>
+        <div class="vibe-overlay">
+          <span class="vibe-category">ON REPEAT</span>
+          <h3>Music</h3>
+          <p>The soundtrack to everything.</p>
+        </div>
+      </div>
+    </figure>
+
+  
+
+    <!-- CREATIVITY -->
+    <figure class="tile">
+      <div class="vibe-image">
+        <img src="creat.HEIC" alt="Creative inspiration">
+        <span class="vibe-number">03</span>
+        <div class="vibe-overlay">
+          <span class="vibe-category">THE CREATIVE SIDE</span>
+          <h3>Creativity</h3>
+          <p>Always drawn to fresh ideas.</p>
+        </div>
+      </div>
+    </figure>
+
+    <!-- EXPLORING -->
+    <figure class="tile">
+      <div class="vibe-image">
+        <img src="exp.JPG" alt="Exploring new places">
+        <span class="vibe-number">04</span>
+        <div class="vibe-overlay">
+          <span class="vibe-category">NEW PERSPECTIVES</span>
+          <h3>Exploring</h3>
+          <p>Finding inspiration everywhere.</p>
+        </div>
+      </div>
+    </figure>
+
+    <!-- GOOD COMPANY -->
+    <figure class="tile">
+      <div class="vibe-image">
+        <img src="comp.JPG" alt="Spending time with friends">
+        <span class="vibe-number">05</span>
+        <div class="vibe-overlay">
+          <span class="vibe-category">GOOD MOMENTS</span>
+          <h3>Good Company</h3>
+          <p>Good people, better memories.</p>
+        </div>
+      </div>
+    </figure>
+
+    <!-- EVERYTHING ELSE -->
+    <figure class="tile">
+      <div class="vibe-image">
+        <img src="life.JPG" alt="A personal lifestyle moment">
+        <span class="vibe-number">06</span>
+        <div class="vibe-overlay">
+          <span class="vibe-category">THE LITTLE THINGS</span>
+          <h3>Life</h3>
+          <p>Everything in between.</p>
+        </div>
+      </div>
+    </figure>
+
+  </div>
+
+  <div class="wrap">
+    <p class="hint">
+      <span class="t">Move your cursor to explore</span>
+      <span class="m">Swipe horizontally to explore</span>
+    </p>
+  </div>
+</section>
+
+<!-- ================= MORE + CONTACT ================= -->
+
+
+
+<section class="contact" id="contact">
+  <div class="wrap rv">
+    <span class="label">Have a project in mind?</span>
+
+    <h2 class="display">Let's talk.</h2>
+
+    <p class="p-desc">
+      For collaborations, opportunities or a conversation about something you're building, feel free to reach out.
+    </p>
+
+    <a class="mail" href="mailto:Temii.ayonii@gmail.com">
+      Temii.ayonii@gmail.com
+    </a>
+
+    <p class="label" style="margin-bottom:22px">
+      Based in Nigeria · Open to connecting
+    </p>
+
+    <div class="socials">
+      <a class="btn ghost" href="mailto:Temii.ayonii@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="5" width="18" height="14" rx="2"/>
+          <path d="m3 7 9 6 9-6"/>
+        </svg>
+        Email
+      </a>
+
+      <a class="btn ghost" href="https://www.linkedin.com/in/isaac-ayoleye-2a7776404/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM8.34 18H5.67V9.42h2.67ZM7 8.25a1.55 1.55 0 1 1 0-3.1 1.55 1.55 0 0 1 0 3.1ZM18 18h-2.67v-4.17c0-1-.02-2.28-1.39-2.28-1.39 0-1.6 1.08-1.6 2.2V18H9.67V9.42h2.56v1.17h.04a2.8 2.8 0 0 1 2.52-1.39c2.7 0 3.21 1.78 3.21 4.1Z"/>
+        </svg>
+        LinkedIn
+      </a>
+
+      <a class="btn ghost" href="https://github.com/Temiszn" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.24-5.06-5.5 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.05 1.15a10.6 10.6 0 0 1 5.55 0c2.11-1.45 3.05-1.15 3.05-1.15.61 1.54.23 2.68.11 2.96.71.78 1.15 1.78 1.15 3 0 4.27-2.59 5.22-5.07 5.5.4.35.75 1.02.75 2.06v3.07c0 .3.2.65.76.54A11.1 11.1 0 0 0 12 .9Z"/>
+        </svg>
+        GitHub
+      </a>
+
+      <a class="btn ghost" href="https://wa.me/2348122132357" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.08 0C5.52 0 .18 5.34.18 11.9c0 2.1.55 4.16 1.6 5.97L.08 24l6.28-1.65a11.9 11.9 0 0 0 5.7 1.45h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42ZM12.07 21.8a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.85 9.85 0 0 1-1.52-5.28c0-5.47 4.45-9.92 9.92-9.92a9.84 9.84 0 0 1 7.02 2.91 9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.9-9.94 9.9Zm5.44-7.42c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.76-1.67-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.48-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35Z"/>
+        </svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="wrap"><span>© 2026 Ayonitemi · TemiDev</span><span>Designed with intention. Built for the web.</span></div></footer>
+
+
+<script src="script.js" defer></script>
+
+</body>
+</html>
