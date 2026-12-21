@@ -1,7 +1,6 @@
-
 const CONFIG = {
   name: "Ayonitemi",
-  avatar: "",
+  avatar: "me.JPG",
   resumeUrl: "Ayonitemi.CV.pdf",
 
   preloaderWords: [
@@ -33,11 +32,18 @@ const CONFIG = {
     "Responsive Design",
     "REST API Integration",
     "Git",
-    "GitHub"
+    "GitHub",
+    "Figma",
+    "MySql",
+    "SupaBase",
+    "Next js",
+    "Framer Motion",
+    ""
   ],
 
-  soundSrc: "Flawed Mangoes The beginning.mp3",
-  introOncePerSession: true
+
+  soundSrc: "Flawed Mangoes The Beginning.mp3",
+  introOncePerSession: false
 };
 
 
@@ -207,13 +213,13 @@ function runPreloader(){
     const ow = Math.ceil(w100 * fs / 100) + 16, oh = Math.ceil(fs * 1.35);
     const off = document.createElement('canvas'); off.width = ow; off.height = oh;
     const o = off.getContext('2d');
-    o.font = '800 ' + fs + 'px ' + fam; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#fff';
+    o.font = '800 ' + fs + 'px ' + fam; o.textAlign = 'center'; o.textBaseline = 'middle'; o.fillStyle = '#f4ead9';
     o.fillText(CONFIG.name, ow / 2, oh / 2 + fs * .04);
     const step = Math.max(2, Math.round(fs / 24)), d = o.getImageData(0, 0, ow, oh).data, pts = [];
     for(let y = 0; y < oh; y += step) for(let x = 0; x < ow; x += step){ if(d[(y * ow + x) * 4 + 3] > 140) pts.push({ x, y, nx: x / ow }); }
     /* pre-rendered pixel text, used for the glitch slices */
     const tc = document.createElement('canvas'); tc.width = ow * dpr; tc.height = oh * dpr;
-    const t = tc.getContext('2d'); t.scale(dpr, dpr); t.fillStyle = '#fff';
+    const t = tc.getContext('2d'); t.scale(dpr, dpr); t.fillStyle = '#e9a043';
     pts.forEach(p => t.fillRect(p.x, p.y, step - .4, step - .4));
     const ox = cx - ow / 2, oy = cy - oh / 2;
     pts.forEach(p => { p.x += ox; p.y += oy; });
@@ -266,7 +272,7 @@ function runPreloader(){
   }
   function drawNoise(){
     for(let i = 0; i < 70; i++){
-      ctx.fillStyle = `rgba(210,210,210,${(.15 + rnd() * .45).toFixed(2)})`;
+     ctx.fillStyle = `rgba(233,160,67,${(.15 + rnd() * .45).toFixed(2)})`;
       ctx.fillRect(rnd() * W, cy + (rnd() - .5) * txt.oh * 1.1, 4 + rnd() * 70, 1 + rnd() * 2);
     }
   }
@@ -317,502 +323,19 @@ function runPreloader(){
    Three.js / WebGL
 ========================================== */
 
-(async function initHeroSculpture() {
 
-  const canvas = document.getElementById("heroCanvas");
 
-  if (!canvas) return;
 
-  const reduceMotion = matchMedia(
-    "(prefers-reduced-motion: reduce)"
-  ).matches;
-
-  const mobile = matchMedia(
-    "(max-width: 760px)"
-  ).matches;
-
-  try {
-
-    const THREE = await import(
-      "https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js"
-    );
-
-    /* SCENE */
-
-    const scene = new THREE.Scene();
-
-    const camera = new THREE.PerspectiveCamera(
-      38, 1, 0.1, 100
-    );
-
-    camera.position.set(0, 0, 6.5);
-
-    const renderer = new THREE.WebGLRenderer({
-      canvas,
-      antialias: true,
-      alpha: true,
-      powerPreference: "default"
-    });
-
-    renderer.setPixelRatio(
-      Math.min(
-        window.devicePixelRatio || 1,
-        mobile ? 1.25 : 1.75
-      )
-    );
-
-    renderer.setClearColor(0x000000, 0);
-
-    renderer.toneMapping =
-      THREE.ACESFilmicToneMapping;
-
-    renderer.toneMappingExposure = 1.4;
-
-    /* REFLECTIVE STUDIO ENVIRONMENT */
-
-    const environmentCanvas =
-      document.createElement("canvas");
-
-    environmentCanvas.width = 1024;
-    environmentCanvas.height = 512;
-
-    const envCtx =
-      environmentCanvas.getContext("2d");
-
-    const gradient = envCtx.createLinearGradient(
-      0, 0, 0, 512
-    );
-
-    gradient.addColorStop(0, "#eeeeee");
-    gradient.addColorStop(.2, "#777777");
-    gradient.addColorStop(.45, "#161616");
-    gradient.addColorStop(.65, "#999999");
-    gradient.addColorStop(1, "#101010");
-
-    envCtx.fillStyle = gradient;
-
-    envCtx.fillRect(0, 0, 1024, 512);
-
-    /* Studio light panels */
-
-    envCtx.fillStyle = "#ffffff";
-    envCtx.fillRect(80, 40, 135, 400);
-    envCtx.fillRect(570, 20, 80, 460);
-
-    envCtx.fillStyle = "#cccccc";
-    envCtx.fillRect(800, 100, 150, 230);
-
-    envCtx.fillStyle = "#080808";
-    envCtx.fillRect(300, 30, 155, 470);
-
-    const environmentTexture =
-      new THREE.CanvasTexture(environmentCanvas);
-
-    environmentTexture.mapping =
-      THREE.EquirectangularReflectionMapping;
-
-    environmentTexture.colorSpace =
-      THREE.SRGBColorSpace;
-
-    const pmrem =
-      new THREE.PMREMGenerator(renderer);
-
-    const environment =
-      pmrem.fromEquirectangular(
-        environmentTexture
-      );
-
-    scene.environment = environment.texture;
-
-    environmentTexture.dispose();
-    pmrem.dispose();
-
-    /* SMOOTH 3D GEOMETRY */
-
-    const geometry =
-      new THREE.TorusKnotGeometry(
-        1.05,
-        .32,
-        mobile ? 88 : 180,
-        mobile ? 16 : 32,
-        2,
-        3
-      );
-
-    const positions =
-      geometry.attributes.position;
-
-    const original =
-      new Float32Array(positions.array);
-
-    /* CHROME MATERIAL */
-
-    const material =
-      new THREE.MeshPhysicalMaterial({
-
-        color: 0xd9d9d9,
-
-        metalness: 1,
-
-        roughness: .14,
-
-        clearcoat: 1,
-
-        clearcoatRoughness: .08,
-
-        envMapIntensity: 1.8
-
-      });
-
-    const sculpture =
-      new THREE.Mesh(geometry, material);
-
-    scene.add(sculpture);
-
-    sculpture.rotation.set(.35, .4, -.2);
-
-    /* LIGHTS */
-
-    const ambient =
-      new THREE.AmbientLight(0xffffff, .6);
-
-    scene.add(ambient);
-
-    const keyLight =
-      new THREE.DirectionalLight(
-        0xffffff, 3
-      );
-
-    keyLight.position.set(3, 5, 4);
-
-    scene.add(keyLight);
-
-    const rimLight =
-      new THREE.DirectionalLight(
-        0xc9fc83, .6
-      );
-
-    rimLight.position.set(-4, -2, 2);
-
-    scene.add(rimLight);
-
-    /* INTERACTION STATE */
-
-    let targetX = .35;
-    let targetY = .4;
-
-    let dragging = false;
-    let pointerId = null;
-
-    let previousX = 0;
-    let previousY = 0;
-
-    let velocityX = 0;
-    let velocityY = 0;
-
-    let visible = true;
-    let frameId = 0;
-    let lastFrame = 0;
-    let elapsed = 0;
-
-    /* RESPONSIVE CAMERA */
-
-    function resize() {
-
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-
-      if (!width || !height) return;
-
-      renderer.setSize(width, height, false);
-
-      camera.aspect = width / height;
-
-      camera.position.z =
-        6.5 * Math.max(1, height / width);
-
-      camera.updateProjectionMatrix();
-
-      renderer.render(scene, camera);
-
-    }
-
-    if ("ResizeObserver" in window) {
-
-      new ResizeObserver(resize).observe(canvas);
-
-    } else {
-
-      window.addEventListener("resize", resize);
-
-    }
-
-    /* FLUID MORPHING */
-
-    function morph(time) {
-
-      for (let i = 0; i < positions.count; i++) {
-
-        const index = i * 3;
-
-        const x = original[index];
-        const y = original[index + 1];
-        const z = original[index + 2];
-
-        const wave =
-          Math.sin(y * 2.7 + time * 1.15) * .085 +
-          Math.cos(x * 3.1 - time * .85) * .045;
-
-        const twist =
-          .17 * Math.sin(
-            z * 2.5 + time * .7
-          );
-
-        const c = Math.cos(twist);
-        const s = Math.sin(twist);
-
-        positions.array[index] =
-          (x * c - y * s) * (1 + wave);
-
-        positions.array[index + 1] =
-          (x * s + y * c) * (1 + wave);
-
-        positions.array[index + 2] =
-          z * (1 + wave) +
-          Math.sin(x * 2 + time) * .08;
-
-      }
-
-      positions.needsUpdate = true;
-
-      geometry.computeVertexNormals();
-
-    }
-
-    /* POINTER INTERACTION */
-
-    canvas.addEventListener("pointerdown", e => {
-
-      if (reduceMotion || dragging) return;
-
-      dragging = true;
-      pointerId = e.pointerId;
-
-      previousX = e.clientX;
-      previousY = e.clientY;
-
-      velocityX = 0;
-      velocityY = 0;
-
-      canvas.setPointerCapture(e.pointerId);
-
-    });
-
-    canvas.addEventListener("pointermove", e => {
-
-      if (reduceMotion) return;
-
-      if (dragging && e.pointerId === pointerId) {
-
-        const dx = e.clientX - previousX;
-        const dy = e.clientY - previousY;
-
-        velocityY = dx * .009;
-        velocityX = dy * .009;
-
-        targetY += velocityY;
-        targetX += velocityX;
-
-        previousX = e.clientX;
-        previousY = e.clientY;
-
-      } else if (
-        !dragging &&
-        e.pointerType === "mouse"
-      ) {
-
-        const rect =
-          canvas.getBoundingClientRect();
-
-        const y =
-          (e.clientY - rect.top) /
-          rect.height - .5;
-
-        targetX = .35 + y * .75;
-
-      }
-
-    }, { passive: true });
-
-    function release(e) {
-
-      if (e.pointerId !== pointerId) return;
-
-      dragging = false;
-      pointerId = null;
-
-    }
-
-    canvas.addEventListener(
-      "pointerup", release
-    );
-
-    canvas.addEventListener(
-      "pointercancel", release
-    );
-
-    canvas.addEventListener(
-      "lostpointercapture", release
-    );
-
-    /* RENDER LOOP */
-
-    function animate(now) {
-
-      frameId = 0;
-
-      if (!visible || document.hidden) return;
-
-      if (mobile && lastFrame && now - lastFrame < 30) { frameId = requestAnimationFrame(animate); return; }
-      const delta = lastFrame
-        ? Math.min((now - lastFrame) / 1000, .05)
-        : 1 / 60;
-
-      lastFrame = now;
-
-      elapsed += delta;
-
-      if (!dragging) {
-
-        targetY += delta * .3;
-
-        targetX += velocityX * delta * 8;
-        targetY += velocityY * delta * 8;
-
-        const damping =
-          Math.exp(-delta * 5);
-
-        velocityX *= damping;
-        velocityY *= damping;
-
-      }
-
-      const ease =
-        1 - Math.exp(-delta * 7);
-
-      sculpture.rotation.x +=
-        (targetX - sculpture.rotation.x) * ease;
-
-      sculpture.rotation.y +=
-        (targetY - sculpture.rotation.y) * ease;
-
-      sculpture.rotation.z =
-        -.2 + Math.sin(elapsed * .45) * .14;
-
-      const breathe =
-        1 + Math.sin(elapsed * 1.1) * .035;
-
-      sculpture.scale.setScalar(breathe);
-
-      sculpture.position.y =
-        Math.sin(elapsed * .8) * .09;
-
-      morph(elapsed);
-
-      renderer.render(scene, camera);
-
-      frameId = requestAnimationFrame(animate);
-
-    }
-
-    function start() {
-
-      if (
-        frameId ||
-        !visible ||
-        document.hidden ||
-        reduceMotion || !document.body.classList.contains("ready")
-      ) return;
-
-      lastFrame = 0;
-
-      frameId = requestAnimationFrame(animate);
-
-    }
-
-    function stop() {
-
-      cancelAnimationFrame(frameId);
-
-      frameId = 0;
-
-    }
-
-    /* PAUSE WHEN NOT VISIBLE */
-
-    if ("IntersectionObserver" in window) {
-
-      const observer = new IntersectionObserver(
-        entries => {
-
-          visible = entries[0].isIntersecting;
-
-          visible ? start() : stop();
-
-        },
-        { threshold: .01 }
-      );
-
-      observer.observe(canvas);
-
-    }
-
-    document.addEventListener(
-      "visibilitychange",
-      () => {
-
-        document.hidden ? stop() : start();
-
-      }
-    );
-
-    canvas.addEventListener(
-      "webglcontextlost",
-      event => {
-
-        event.preventDefault();
-        stop();
-
-      }
-    );
-
-    canvas.addEventListener(
-      "webglcontextrestored",
-      () => {
-
-        resize();
-        start();
-
-      }
-    );
-
-    /* INITIALIZE */
-
-    resize();
-    const readyObserver = new MutationObserver(() => { if (document.body.classList.contains("ready")) { readyObserver.disconnect(); start(); } });
-    if (!document.body.classList.contains("ready")) readyObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    start();
-
-  } catch (error) {
-
-    console.warn(
-      "3D sculpture unavailable:",
-      error
-    );
-
-    canvas.classList.add("sculpture-fallback");
-
+/* hero entrance: starts when the preloader finishes */
+(() => {
+  const hero = document.getElementById('top');
+  if (!hero) return;
+  const root = document.documentElement;
+  const play = () => hero.classList.add('is-ready');
+  if (!root.classList.contains('is-loading')) requestAnimationFrame(() => requestAnimationFrame(play));
+  else {
+    const mo = new MutationObserver(() => { if (!root.classList.contains('is-loading')) { mo.disconnect(); play(); } });
+    mo.observe(root, { attributes: true, attributeFilter: ['class'] });
+    setTimeout(play, 9000);
   }
-
 })();
-

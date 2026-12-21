@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Unbounded:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="/favicon.ico" sizes="any">
   <!--
 
@@ -58,7 +58,9 @@
 <!-- ================= NAV ================= -->
 <header class="nav" data-r>
   <div class="nav-in">
-    <a href="#hero" class="logo">TemiDev</a>
+<a href="#top" class="logo">
+  Temi<span class="dev">Dev</span>
+</a>
     <nav class="nav-links">
       <a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
@@ -85,41 +87,30 @@
 </header>
 
 <main>
-<!-- ================= HERO ================= -->
 
-<!-- Replace only your existing hero section with this block. -->
-<section class="hero" id="hero">
-  <div class="hero-noise" aria-hidden="true"></div>
-  <div class="hero-shell">
-    <div class="hero-topline">
-      <span>Frontend Developer</span>
-      <div class="hero-status"><span class="hero-status-dot"></span>Available</div>
-    </div>
-    <div class="hero-composition">
-      <div class="hero-sculpture">
-        <div class="sculpture-meta"><span>FIG. 01</span><span>FORM IN MOTION</span></div>
-        <div class="sculpture-halo"></div>
-        <canvas id="heroCanvas" aria-hidden="true"></canvas>
-        <div class="sculpture-cross cross-top" aria-hidden="true">+</div>
-        <div class="sculpture-cross cross-bottom" aria-hidden="true">+</div>
-        <div class="sculpture-instruction"><span class="interaction-dot"></span><span class="desktop-instruction">Move to interact</span><span class="mobile-instruction">Drag to explore</span></div>
-      </div>
-      <div class="hero-main">
-        <p class="hero-intro">Hey, I'm Temi.<span class="intro-line"></span></p>
-        <h1 class="hero-statement" aria-label="Not just another developer.">
-          <span class="kinetic-line line-one" aria-hidden="true"><span>Not just</span></span>
-          <span class="kinetic-line line-two" aria-hidden="true"><span>another</span></span>
-          <span class="kinetic-line line-three" aria-hidden="true"><span class="kinetic-final"><span class="letter" style="--i:0">d</span><span class="letter" style="--i:1">e</span><span class="letter" style="--i:2">v</span><span class="letter" style="--i:3">e</span><span class="letter" style="--i:4">l</span><span class="letter" style="--i:5">o</span><span class="letter" style="--i:6">p</span><span class="letter" style="--i:7">e</span><span class="letter" style="--i:8">r</span><span class="statement-dot">.</span></span></span>
-        </h1>
-        <p class="hero-summary">I turn ideas into websites worth exploring.</p>
-        <div class="hero-buttons">
-          <a href="#work" class="hero-primary"><span>Discover my work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-          <a href="Ayonitemi.CV.pdf" id="resumeBtn2" class="hero-resume" target="_blank" rel="noopener noreferrer">Résumé ↗</a>
-        </div>
-      </div>
+<section class="hero" id="top">
+  <div class="hero-glow" aria-hidden="true"></div>
+
+  <div class="hero-pill hero-in" style="--d:.15s"><span class="hero-dot"></span>Open for projects</div>
+
+  <div class="hero-arch hero-in" style="--d:.3s">
+    <img src="me.JPG" alt="Portrait of Ayonitemi, frontend developer" onerror="this.remove()">
+    <span class="hero-tag">Hey, I'm Temi</span>
+  </div>
+
+  <div class="hero-copy">
+    <h1 class="hero-title hero-in" style="--d:.45s">Ayonitemi</h1>
+    <p class="hero-tagline hero-in" style="--d:.6s">
+  I turn ideas into digital experiences  blending thoughtful design, clean code, and purposeful interactions.
+</p>
+    <div class="hero-actions hero-in" style="--d:.75s">
+      <a href="#work" class="hero-btn hero-btn--solid">Discover my work</a>
+      <a href="Ayonitemi.CV.pdf" target="_blank" rel="noopener noreferrer" class="hero-btn hero-btn--ghost">R&eacute;sum&eacute;</a>
     </div>
   </div>
 </section>
+
+
 
 
 <!-- ================= WORK ================= -->
@@ -357,7 +348,7 @@
 
     <figure class="tile">
       <div class="vibe-image">
-        <img src="music.JPG" alt="Music and headphones">
+        <img src="workofart.jpg" alt="Music and headphones">
         <span class="vibe-number">02</span>
         <div class="vibe-overlay">
           <span class="vibe-category">ON REPEAT</span>
@@ -372,7 +363,7 @@
     <!-- CREATIVITY -->
     <figure class="tile">
       <div class="vibe-image">
-        <img src="creat.HEIC" alt="Creative inspiration">
+        <img src="code.JPG" alt="Creative inspiration">
         <span class="vibe-number">03</span>
         <div class="vibe-overlay">
           <span class="vibe-category">THE CREATIVE SIDE</span>
@@ -411,7 +402,7 @@
     <!-- EVERYTHING ELSE -->
     <figure class="tile">
       <div class="vibe-image">
-        <img src="life.JPG" alt="A personal lifestyle moment">
+        <img src="estevao.jpeg" alt="A personal lifestyle moment">
         <span class="vibe-number">06</span>
         <div class="vibe-overlay">
           <span class="vibe-category">THE LITTLE THINGS</span>
